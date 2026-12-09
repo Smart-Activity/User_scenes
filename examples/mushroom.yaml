@@ -1,0 +1,33 @@
+# Voeg als handmatige kaart toe en vervang woonkamer door de echte area_id.
+type: vertical-stack
+cards:
+  - type: custom:mushroom-template-card
+    primary: Avond opslaan
+    secondary: Plaats 1
+    icon: mdi:content-save-outline
+    tap_action:
+      action: perform-action
+      perform_action: user_scenes.create
+      data:
+        area_id: woonkamer
+        slot: 1
+        name: Avond
+        icon: mdi:weather-night
+    hold_action:
+      action: perform-action
+      perform_action: user_scenes.update
+      confirmation:
+        text: De lichtinstellingen van Avond overschrijven?
+      data:
+        area_id: woonkamer
+        slot: 1
+  - type: custom:mushroom-template-card
+    primary: Avond activeren
+    secondary: Plaats 1
+    icon: mdi:weather-night
+    tap_action:
+      action: perform-action
+      perform_action: user_scenes.activate
+      data:
+        area_id: woonkamer
+        slot: 1

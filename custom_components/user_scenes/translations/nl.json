@@ -1,0 +1,185 @@
+{
+  "title": "Smart Activity User Scenes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "User Scenes instellen",
+        "description": "Kies de ruimtes en de gebruikers die hun gedeelde scènes mogen beheren.",
+        "data": {
+          "areas": "Ruimtes",
+          "slots": "Plaatsen per ruimte",
+          "excluded_labels": "Uitsluitingslabels",
+          "users": "Toegelaten gebruikers"
+        },
+        "data_description": {
+          "areas": "De integratie is actief in de geselecteerde ruimtes.",
+          "slots": "De limiet geldt voor nieuwe scènes per ruimte.",
+          "excluded_labels": "Een bijpassend label op een lamp, apparaat of ruimte sluit de lamp uit.",
+          "users": "Geselecteerde gebruikers delen toegang tot alle geactiveerde ruimtes binnen hun Home Assistant-entiteitsrechten."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "User Scenes is al ingesteld."
+    },
+    "error": {
+      "select_areas": "Selecteer ten minste één ruimte.",
+      "invalid_slots": "Voer een geheel getal van 1 tot 100 in."
+    }
+  },
+  "exceptions": {
+    "unavailable": {
+      "message": "User Scenes is momenteel niet beschikbaar."
+    },
+    "invalid_store": {
+      "message": "De opgeslagen scènegegevens hebben een ongeldig formaat."
+    },
+    "write_failed": {
+      "message": "Home Assistant kon het opslaan niet verifiëren."
+    },
+    "no_lights": {
+      "message": "Er zijn geen geschikte en beschikbare lampen voor deze bewerking."
+    },
+    "missing_scene": {
+      "message": "Deze plaats bevat geen scène."
+    },
+    "scene_changed": {
+      "message": "De scène is tijdens activering gewijzigd. Sommige lampen kunnen al zijn aangepast."
+    },
+    "slot_limit": {
+      "message": "Deze plaats ligt boven de ingestelde limiet."
+    },
+    "slot_occupied": {
+      "message": "Deze plaats is bezet. Gebruik Bijwerken om de huidige instellingen vast te leggen."
+    },
+    "entity_unavailable": {
+      "message": "De scène-entiteit is niet beschikbaar. Controleer het entiteitsregister en het integratielogboek."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "User Scenes instellen",
+        "description": "Kies de ruimtes en de gebruikers die hun gedeelde scènes mogen beheren.",
+        "data": {
+          "areas": "Ruimtes",
+          "slots": "Plaatsen per ruimte",
+          "excluded_labels": "Uitsluitingslabels",
+          "users": "Toegelaten gebruikers"
+        },
+        "data_description": {
+          "areas": "De integratie is actief in de geselecteerde ruimtes.",
+          "slots": "De limiet geldt voor nieuwe scènes per ruimte.",
+          "excluded_labels": "Een bijpassend label op een lamp, apparaat of ruimte sluit de lamp uit.",
+          "users": "Geselecteerde gebruikers delen toegang tot alle geactiveerde ruimtes binnen hun Home Assistant-entiteitsrechten."
+        }
+      }
+    },
+    "error": {
+      "select_areas": "Selecteer ten minste één ruimte.",
+      "invalid_slots": "Voer een geheel getal van 1 tot 100 in."
+    }
+  },
+  "services": {
+    "create": {
+      "name": "Scène maken",
+      "description": "Bewaar de huidige lichtinstellingen op een vrije plaats.",
+      "fields": {
+        "area_id": {
+          "name": "Ruimte",
+          "description": "De ingestelde ruimte voor deze scène."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "De scèneplaats binnen de ruimte."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Een weergavenaam van maximaal 100 tekens."
+        },
+        "icon": {
+          "name": "Pictogram",
+          "description": "Een optioneel pictogram, zoals mdi:palette."
+        }
+      }
+    },
+    "update": {
+      "name": "Scène bijwerken",
+      "description": "Vervang de opgeslagen lichtinstellingen op deze plaats.",
+      "fields": {
+        "area_id": {
+          "name": "Ruimte",
+          "description": "De ingestelde ruimte voor deze scène."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "De scèneplaats binnen de ruimte."
+        }
+      }
+    },
+    "activate": {
+      "name": "Scène activeren",
+      "description": "Pas de opgeslagen lichtinstellingen toe.",
+      "fields": {
+        "area_id": {
+          "name": "Ruimte",
+          "description": "De ingestelde ruimte voor deze scène."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "De scèneplaats binnen de ruimte."
+        },
+        "transition": {
+          "name": "Overgang",
+          "description": "Optionele overgangstijd voor lampen die dit ondersteunen."
+        }
+      }
+    },
+    "rename": {
+      "name": "Scène hernoemen",
+      "description": "Wijzig de naam en eventueel het pictogram.",
+      "fields": {
+        "area_id": {
+          "name": "Ruimte",
+          "description": "De ingestelde ruimte voor deze scène."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "De scèneplaats binnen de ruimte."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Een weergavenaam van maximaal 100 tekens."
+        },
+        "icon": {
+          "name": "Pictogram",
+          "description": "Een optioneel pictogram, zoals mdi:palette."
+        }
+      }
+    },
+    "delete": {
+      "name": "Scène verwijderen",
+      "description": "Maak de plaats vrij en verwijder de opgeslagen scène-entiteit.",
+      "fields": {
+        "area_id": {
+          "name": "Ruimte",
+          "description": "De ingestelde ruimte voor deze scène."
+        },
+        "slot": {
+          "name": "Plaats",
+          "description": "De scèneplaats binnen de ruimte."
+        }
+      }
+    },
+    "list": {
+      "name": "Scènes opvragen",
+      "description": "Geef de leesbare scènes voor de gekozen ruimte terug.",
+      "fields": {
+        "area_id": {
+          "name": "Ruimte",
+          "description": "De ingestelde ruimte voor deze scène."
+        }
+      }
+    }
+  }
+}

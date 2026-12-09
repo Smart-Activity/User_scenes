@@ -1,0 +1,185 @@
+{
+  "title": "Smart Activity User Scenes",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up User Scenes",
+        "description": "Choose the areas and the users who may manage their shared scenes.",
+        "data": {
+          "areas": "Areas",
+          "slots": "Slots per area",
+          "excluded_labels": "Exclusion labels",
+          "users": "Authorized users"
+        },
+        "data_description": {
+          "areas": "Only selected areas are enabled.",
+          "slots": "The limit applies to new scenes in each area.",
+          "excluded_labels": "A matching label on a light, device, or area excludes the light.",
+          "users": "Selected users share access to all enabled areas, subject to Home Assistant entity permissions."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "User Scenes is already configured."
+    },
+    "error": {
+      "select_areas": "Select at least one area.",
+      "invalid_slots": "Enter a whole number from 1 to 100."
+    }
+  },
+  "exceptions": {
+    "unavailable": {
+      "message": "User Scenes is currently unavailable."
+    },
+    "invalid_store": {
+      "message": "The saved scene data has an invalid format."
+    },
+    "write_failed": {
+      "message": "Home Assistant could not verify the storage write."
+    },
+    "no_lights": {
+      "message": "There are no eligible, available lights for this operation."
+    },
+    "missing_scene": {
+      "message": "This slot does not contain a scene."
+    },
+    "scene_changed": {
+      "message": "The scene changed during activation. Some lights may already have changed."
+    },
+    "slot_limit": {
+      "message": "The slot is above the configured limit."
+    },
+    "slot_occupied": {
+      "message": "This slot already contains a scene. Use Update to capture new settings."
+    },
+    "entity_unavailable": {
+      "message": "The scene entity is unavailable. Check the entity registry and integration logs."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Set up User Scenes",
+        "description": "Choose the areas and the users who may manage their shared scenes.",
+        "data": {
+          "areas": "Areas",
+          "slots": "Slots per area",
+          "excluded_labels": "Exclusion labels",
+          "users": "Authorized users"
+        },
+        "data_description": {
+          "areas": "Only selected areas are enabled.",
+          "slots": "The limit applies to new scenes in each area.",
+          "excluded_labels": "A matching label on a light, device, or area excludes the light.",
+          "users": "Selected users share access to all enabled areas, subject to Home Assistant entity permissions."
+        }
+      }
+    },
+    "error": {
+      "select_areas": "Select at least one area.",
+      "invalid_slots": "Enter a whole number from 1 to 100."
+    }
+  },
+  "services": {
+    "create": {
+      "name": "Create scene",
+      "description": "Save the current light settings in an empty slot.",
+      "fields": {
+        "area_id": {
+          "name": "Area",
+          "description": "The configured area for this scene."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "The scene slot number within the area."
+        },
+        "name": {
+          "name": "Name",
+          "description": "A display name of up to 100 characters."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "An optional icon such as mdi:palette."
+        }
+      }
+    },
+    "update": {
+      "name": "Update scene",
+      "description": "Replace the saved light settings in this slot.",
+      "fields": {
+        "area_id": {
+          "name": "Area",
+          "description": "The configured area for this scene."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "The scene slot number within the area."
+        }
+      }
+    },
+    "activate": {
+      "name": "Activate scene",
+      "description": "Apply the saved light settings.",
+      "fields": {
+        "area_id": {
+          "name": "Area",
+          "description": "The configured area for this scene."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "The scene slot number within the area."
+        },
+        "transition": {
+          "name": "Transition",
+          "description": "Optional fade time for lights that support it."
+        }
+      }
+    },
+    "rename": {
+      "name": "Rename scene",
+      "description": "Change the name and optionally the icon.",
+      "fields": {
+        "area_id": {
+          "name": "Area",
+          "description": "The configured area for this scene."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "The scene slot number within the area."
+        },
+        "name": {
+          "name": "Name",
+          "description": "A display name of up to 100 characters."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "An optional icon such as mdi:palette."
+        }
+      }
+    },
+    "delete": {
+      "name": "Delete scene",
+      "description": "Free the slot and remove the saved scene entity.",
+      "fields": {
+        "area_id": {
+          "name": "Area",
+          "description": "The configured area for this scene."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "The scene slot number within the area."
+        }
+      }
+    },
+    "list": {
+      "name": "List scenes",
+      "description": "Return the readable scenes for the selected area.",
+      "fields": {
+        "area_id": {
+          "name": "Area",
+          "description": "The configured area for this scene."
+        }
+      }
+    }
+  }
+}

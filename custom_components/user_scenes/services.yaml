@@ -1,0 +1,50 @@
+create:
+  fields:
+    area_id: &area
+      required: true
+      selector:
+        area:
+    slot: &slot
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          mode: box
+    name: &name
+      required: true
+      selector:
+        text:
+    icon: &icon
+      selector:
+        icon:
+update:
+  fields:
+    area_id: *area
+    slot: *slot
+activate:
+  fields:
+    area_id: *area
+    slot: *slot
+    transition:
+      selector:
+        number:
+          min: 0
+          max: 6553
+          step: 0.1
+          mode: box
+          unit_of_measurement: s
+rename:
+  fields:
+    area_id: *area
+    slot: *slot
+    name: *name
+    icon: *icon
+delete:
+  fields:
+    area_id: *area
+    slot: *slot
+list:
+  fields:
+    area_id: *area
